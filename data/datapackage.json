@@ -1,0 +1,168 @@
+{
+  "profile": "tabular-data-package",
+  "name": "ta-open-macro-datasets",
+  "title": "Terminal Arithmetic Open Macro Datasets",
+  "description": "Three primary-source U.S. macro datasets behind published Terminal Arithmetic charts, with citation-ready schemas and worked-example explainers.",
+  "version": "1.0.0",
+  "created": "2026-12-20T15:50:00-06:00",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "creators": [
+    {
+      "title": "Terminal Arithmetic",
+      "path": "https://terminal-arithmetic.pages.dev/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FRED, Federal Reserve Bank of St. Louis",
+      "path": "https://fred.stlouisfed.org/"
+    },
+    {
+      "title": "Board of Governors of the Federal Reserve System, H.4.1",
+      "path": "https://www.federalreserve.gov/releases/h41/"
+    },
+    {
+      "title": "Federal Reserve Bank of New York",
+      "path": "https://www.newyorkfed.org/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "fed-reserves-vs-tga-weekly",
+      "path": "data/fed_reserves_vs_tga_weekly_2025-01-01_2026-12-02.csv",
+      "title": "Reserve balances and Treasury General Account, weekly average",
+      "description": "Weekly averages of reserve balances at Federal Reserve Banks (WRESBAL) and the Treasury General Account (WTREGEN), Jan 1, 2025 to Dec 2, 2026.",
+      "temporal_coverage": "2025-01-01/2026-12-02",
+      "frequency": "weekly",
+      "pulled": "2026-12-04",
+      "sources": [
+        {
+          "title": "Board of Governors of the Federal Reserve System (US), Reserve Balances with Federal Reserve Banks: Week Average [WRESBAL], retrieved from FRED",
+          "path": "https://fred.stlouisfed.org/series/WRESBAL"
+        },
+        {
+          "title": "Board of Governors of the Federal Reserve System (US), Treasury General Account: Week Average [WTREGEN], retrieved from FRED",
+          "path": "https://fred.stlouisfed.org/series/WTREGEN"
+        }
+      ],
+      "explainer": "explainers/1_fed_reserves_vs_tga.md",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "description": "Observation date (ISO 8601)"
+          },
+          {
+            "name": "WRESBAL_musd_weekavg",
+            "type": "integer",
+            "description": "Reserve balances with Federal Reserve Banks, week average",
+            "unit": "millions of U.S. dollars",
+            "source_series": "WRESBAL"
+          },
+          {
+            "name": "WTREGEN_musd_weekavg",
+            "type": "integer",
+            "description": "U.S. Treasury General Account, week average",
+            "unit": "millions of U.S. dollars",
+            "source_series": "WTREGEN"
+          }
+        ],
+        "primaryKey": "date"
+      }
+    },
+    {
+      "name": "sofr-minus-iorb-daily",
+      "path": "data/sofr_minus_iorb_daily_2026-01-02_2026-12-11.csv",
+      "title": "SOFR, IORB and their spread, daily",
+      "description": "Daily SOFR and IORB with the spread in basis points computed by Terminal Arithmetic, Jan 2 to Dec 11, 2026.",
+      "temporal_coverage": "2026-01-02/2026-12-11",
+      "frequency": "daily (business days)",
+      "pulled": "2026-12-14",
+      "sources": [
+        {
+          "title": "Federal Reserve Bank of New York, Secured Overnight Financing Rate [SOFR], retrieved from FRED",
+          "path": "https://fred.stlouisfed.org/series/SOFR"
+        },
+        {
+          "title": "Board of Governors of the Federal Reserve System (US), Interest Rate on Reserve Balances [IORB], retrieved from FRED",
+          "path": "https://fred.stlouisfed.org/series/IORB"
+        }
+      ],
+      "explainer": "explainers/2_sofr_minus_iorb.md",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "description": "Observation date (ISO 8601)"
+          },
+          {
+            "name": "sofr_pct",
+            "type": "number",
+            "description": "Secured Overnight Financing Rate",
+            "unit": "percent",
+            "source_series": "SOFR"
+          },
+          {
+            "name": "iorb_pct",
+            "type": "number",
+            "description": "Interest rate on reserve balances",
+            "unit": "percent",
+            "source_series": "IORB"
+          },
+          {
+            "name": "spread_bp",
+            "type": "integer",
+            "description": "(SOFR - IORB) x 100, rounded to nearest basis point; derived by Terminal Arithmetic",
+            "unit": "basis points",
+            "derived": true
+          }
+        ],
+        "primaryKey": "date"
+      }
+    },
+    {
+      "name": "five-year-breakeven-inflation-daily",
+      "path": "data/five_year_breakeven_inflation_daily_2025-01-02_2026-12-15.csv",
+      "title": "5-Year Breakeven Inflation Rate, daily",
+      "description": "Daily 5-year breakeven inflation rate (T5YIE), Jan 2, 2025 to Dec 15, 2026.",
+      "temporal_coverage": "2025-01-02/2026-12-15",
+      "frequency": "daily (business days)",
+      "pulled": "2026-12-16",
+      "sources": [
+        {
+          "title": "Federal Reserve Bank of St. Louis, 5-Year Breakeven Inflation Rate [T5YIE], retrieved from FRED",
+          "path": "https://fred.stlouisfed.org/series/T5YIE"
+        }
+      ],
+      "explainer": "explainers/3_five_year_breakeven_inflation.md",
+      "schema": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "format": "%Y-%m-%d",
+            "description": "Observation date (ISO 8601)"
+          },
+          {
+            "name": "t5yie_pct",
+            "type": "number",
+            "description": "5-year breakeven inflation rate (5-year nominal Treasury yield minus 5-year TIPS yield)",
+            "unit": "percent",
+            "source_series": "T5YIE"
+          }
+        ],
+        "primaryKey": "date"
+      }
+    }
+  ]
+}
